@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak, My Love | Shanza Ayoub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --cream: #FFFDD0;
+            --rose: #B76E79;
+            --navy: #0a192f;
+            --purple: #240b36;
+            --glow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: var(--navy);
+            color: white;
+            transition: background 0.8s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px var(--gold); }
+            50% { text-shadow: 0 0 25px var(--gold), 0 0 10px #fff; }
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Page Structure */
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 40px 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .active {
+            display: flex;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Mode Styles */
+        .light-mode {
+            background: var(--cream);
+            color: #443210;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #240b36 100%);
+            color: #fff;
+        }
+
+        /* Islamic Aesthetic Elements */
+        .crescent {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 15px 15px 0 0 var(--gold);
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .stars {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 100px 50px white, 200px 150px white, -50px 200px white;
+            animation: starTwinkle 2s infinite;
+        }
+
+        .lantern {
+            width: 40px;
+            height: 60px;
+            background: var(--gold);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 30%, 100% 70%, 75% 100%, 25% 100%, 0% 70%, 0% 30%);
+            margin: 10px;
+            box-shadow: var(--glow);
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .dark-mode h1 { animation: glow 3s infinite; }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            font-weight: 300;
+        }
+
+        .date-highlight {
+            font-weight: bold;
+            color: var(--rose);
+            font-size: 1.4rem;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            bottom: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: var(--gold);
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        .btn-surprise {
+            background: var(--rose);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+
+        /* Image Styling */
+        .couple-photo {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            margin-bottom: 20px;
+            box-shadow: var(--glow);
+        }
+
+        /* Secret Message Area */
+        .surprise-box {
+            display: none;
+            padding: 20px;
+            border: 2px dashed var(--gold);
+            border-radius: 15px;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+            animation: fadeIn 0.5s;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 0.95rem; }
+            .couple-photo { width: 180px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: HOME -->
+    <div class="page active dark-mode" id="p1">
+        <div class="stars"></div>
+        <div class="crescent"></div>
+        <h1>Eid Mubarak My Love,<br>Shanza Ayoub 💖</h1>
+        <p>A gift of love, wrapped in blessings, just for you on this beautiful day.</p>
+        <div class="nav-container">
+            <button onclick="nextPage(2)">Begin Our Journey</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: FIRST MEMORY -->
+    <div class="page light-mode" id="p2">
+        <h1>Beautiful Beginnings</h1>
+        <img src="photo1.jpg" alt="photo1" class="couple-photo" onerror="this.src='https://via.placeholder.com/250?text=Our+Memory'">
+        <p>Every moment spent with you feels like a page from a fairytale. Looking back at our memories makes my heart smile brighter than the Eid moon.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(1)">Back</button>
+            <button onclick="nextPage(3)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: SPECIAL DAY -->
+    <div class="page dark-mode" id="p3">
+        <h1>Our Special Day</h1>
+        <p>Some dates are etched in the soul forever.</p>
+        <div class="date-highlight">14th January</div>
+        <p>The day we came closer, the day my world found its missing piece. You are my most beautiful "Alhamdulillah".</p>
+        <div class="nav-container">
+            <button onclick="prevPage(2)">Back</button>
+            <button onclick="nextPage(4)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4: YOU & EID -->
+    <div class="page light-mode" id="p4">
+        <h1>My Constant Eid</h1>
+        <p>People wait for the moon to celebrate Eid, but I have you every day. Your presence in my life is a permanent celebration, a blessing I never want to lose.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(3)">Back</button>
+            <button onclick="nextPage(5)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 5: ISLAMIC TOUCH -->
+    <div class="page dark-mode" id="p5">
+        <div class="lantern"></div>
+        <h1>A Prayer for You</h1>
+        <p>May Allah (SWT) shower His countless blessings upon you today and always. May your heart be filled with the same peace you give to mine.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(4)">Back</button>
+            <button onclick="nextPage(6)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 6: APPRECIATION -->
+    <div class="page light-mode" id="p6">
+        <h1>The Person You Are</h1>
+        <p>Shanza, your kindness, your grace, and the way you love—it's truly rare. Thank you for choosing me to be by your side.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(5)">Back</button>
+            <button onclick="nextPage(7)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 7: FAMILY -->
+    <div class="page dark-mode" id="p7">
+        <h1>A Gifted Family</h1>
+        <p>Eid is about family. Respectful wishes to your pillars of strength:</p>
+        <h2 style="color:var(--gold)">Faizan Bhai, Farhan Bhai, & Arslan Bhai</h2>
+        <p>May your family always stay united and blessed with happiness and health.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(6)">Back</button>
+            <button onclick="nextPage(8)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 8: YOUR SMILE -->
+    <div class="page light-mode" id="p8">
+        <h1>That Radiant Smile</h1>
+        <p>Your smile is the only 'Eidi' I ever need. It lights up the darkest corners of my life. Never let the world take it away from you.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(7)">Back</button>
+            <button onclick="nextPage(9)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 9: EID MEMORIES -->
+    <div class="page dark-mode" id="p9">
+        <h1>Shared Joy</h1>
+        <p>From the first Eid we acknowledged to this one—every message, every call, and every thought of you makes this day sacred.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(8)">Back</button>
+            <button onclick="nextPage(10)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 10: MY HEART SPEAKS -->
+    <div class="page light-mode" id="p10">
+        <h1>Deep Connection</h1>
+        <p>We are two souls, one heartbeat. Distance or time, nothing changes the way my soul recognizes yours. You are home to me.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(9)">Back</button>
+            <button onclick="nextPage(11)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 11: HUMOR -->
+    <div class="page dark-mode" id="p11">
+        <h1>A Little Warning! 😉</h1>
+        <p>Even though I'm all romantic today, don't think you can escape from giving me my Eidi! (Or maybe I'll just settle for an extra long hug?)</p>
+        <div class="nav-container">
+            <button onclick="prevPage(10)">Back</button>
+            <button onclick="nextPage(12)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 12: DUAS -->
+    <div class="page light-mode" id="p12">
+        <h1>Duas & Wishes</h1>
+        <p>I pray that every tear you've ever shed turns into a flower in your garden in Jannah. May this year be your most successful one yet.</p>
+        <div class="nav-container">
+            <button onclick="prevPage(11)">Back</button>
+            <button onclick="nextPage(13)">Next</button>
+        </div>
+    </div>
+
+    <!-- PAGE 13: SURPRISE START -->
+    <div class="page light-mode" id="p13">
+        <h1>A Little Something...</h1>
+        <p>I have hidden a few messages for you. Are you ready to find them?</p>
+        <button class="btn-surprise" onclick="nextPage(14)">Click for Surprise 💌</button>
+    </div>
+
+    <!-- PAGE 14: SURPRISE 1 -->
+    <div class="page dark-mode" id="p14">
+        <h1>Surprise #1</h1>
+        <button onclick="reveal('s1')">Open Message</button>
+        <div id="s1" class="surprise-box">
+            <p>"You are the answer to all my secret prayers."</p>
+        </div>
+        <div class="nav-container">
+            <button onclick="nextPage(15)">Next Surprise</button>
+        </div>
+    </div>
+
+    <!-- PAGE 15: SURPRISE 2 -->
+    <div class="page light-mode" id="p15">
+        <h1>Surprise #2</h1>
+        <button onclick="reveal('s2')">Open Message</button>
+        <div id="s2" class="surprise-box" style="color: black;">
+            <p>"14th January wasn't just a day; it was the start of 'Us'."</p>
+        </div>
+        <div class="nav-container">
+            <button onclick="nextPage(16)">Next Surprise</button>
+        </div>
+    </div>
+
+    <!-- PAGE 16: SURPRISE 3 -->
+    <div class="page dark-mode" id="p16">
+        <h1>Surprise #3</h1>
+        <button onclick="reveal('s3')">Open Message</button>
+        <div id="s3" class="surprise-box">
+            <p>"I promise to hold your hand through every Eid of our lives."</p>
+        </div>
+        <div class="nav-container">
+            <button onclick="nextPage(17)">Next Surprise</button>
+        </div>
+    </div>
+
+    <!-- PAGE 17: SURPRISE 4 -->
+    <div class="page light-mode" id="p17">
+        <h1>A Short Poem</h1>
+        <button onclick="reveal('s4')">Read Poem</button>
+        <div id="s4" class="surprise-box" style="font-style: italic; color: black;">
+            <p>The moon may shine,<br>The stars may glow,<br>But your love Shanza,<br>is the best thing I know.</p>
+        </div>
+        <div class="nav-container">
+            <button onclick="nextPage(18)">Next Surprise</button>
+        </div>
+    </div>
+
+    <!-- PAGE 18: SURPRISE 5 -->
+    <div class="page dark-mode" id="p18">
+        <h1>Family Love</h1>
+        <button onclick="reveal('s5')">Open Message</button>
+        <div id="s5" class="surprise-box">
+            <p>"Sending so much love and respect to your home. You are the pride of your brothers."</p>
+        </div>
+        <div class="nav-container">
+            <button onclick="nextPage(19)">Almost There</button>
+        </div>
+    </div>
+
+    <!-- PAGE 19: CLOSING NOTE -->
+    <div class="page light-mode" id="p19">
+        <h1>My Final Thoughts</h1>
+        <p>Shanza, thank you for being you. Thank you for 14th January. Thank you for everything. I am yours, now and forever.</p>
+        <div class="nav-container">
+            <button onclick="nextPage(20)">The Final Word</button>
+        </div>
+    </div>
+
+    <!-- PAGE 20: ENDING -->
+    <div class="page dark-mode" id="p20">
+        <div class="crescent" style="box-shadow: 15px 15px 0 0 white;"></div>
+        <h1 style="color: white;">Eid Mubarak!</h1>
+        <p style="font-size: 1.4rem;">To my love, <b>Shanza Ayoub</b> and her beautiful family.</p>
+        <p>May our love grow with every moon cycle.</p>
+        <div class="date-highlight" style="color: var(--gold);">Forever Yours, <br> Muhammad Awais</div>
+        <div class="nav-container">
+            <button onclick="location.reload()">Back to Start</button>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(num) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            // Show target page
+            document.getElementById('p' + num).classList.add('active');
+        }
+
+        function prevPage(num) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+        }
+
+        function reveal(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
